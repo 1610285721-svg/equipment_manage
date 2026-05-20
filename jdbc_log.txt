@@ -1,0 +1,40 @@
+1月 06, 2026 7:10:32 下午 org.postgresql.Driver connect
+详细: Connecting with URL: jdbc:postgresql://192.168.56.101:26000/equipment_4531
+1月 06, 2026 7:10:32 下午 org.postgresql.jdbc.PgConnection <init>
+详细: PostgreSQL JDBC Driver 42.2.24
+1月 06, 2026 7:10:32 下午 org.postgresql.jdbc.PgConnection setDefaultFetchSize
+详细:   setDefaultFetchSize = 0
+1月 06, 2026 7:10:32 下午 org.postgresql.jdbc.PgConnection setPrepareThreshold
+详细:   setPrepareThreshold = 5
+1月 06, 2026 7:10:32 下午 org.postgresql.core.v3.ConnectionFactoryImpl openConnectionImpl
+详细: Trying to establish a protocol version 3 connection to 192.168.56.101:26000
+1月 06, 2026 7:10:32 下午 org.postgresql.core.Encoding <init>
+非常详细: Creating new Encoding UTF-8 with fastASCIINumbers true
+1月 06, 2026 7:10:32 下午 org.postgresql.core.Encoding <init>
+非常详细: Creating new Encoding UTF-8 with fastASCIINumbers true
+1月 06, 2026 7:10:32 下午 org.postgresql.core.v3.ConnectionFactoryImpl tryConnect
+详细: Receive Buffer Size is 65,536
+1月 06, 2026 7:10:32 下午 org.postgresql.core.v3.ConnectionFactoryImpl tryConnect
+详细: Send Buffer Size is 65,536
+1月 06, 2026 7:10:32 下午 org.postgresql.core.v3.ConnectionFactoryImpl enableSSL
+非常详细:  FE=> SSLRequest
+1月 06, 2026 7:10:32 下午 org.postgresql.core.v3.ConnectionFactoryImpl enableSSL
+非常详细:  <=BE SSLOk
+1月 06, 2026 7:10:32 下午 org.postgresql.ssl.MakeSSL convert
+详细: converting regular socket connection to ssl
+1月 06, 2026 7:10:33 下午 org.postgresql.core.v3.ConnectionFactoryImpl sendStartupPacket
+非常详细:  FE=> StartupPacket(user=liangfaen, database=equipment_4531, client_encoding=UTF8, DateStyle=ISO, TimeZone=Asia/Shanghai, extra_float_digits=2)
+1月 06, 2026 7:10:33 下午 org.postgresql.Driver connect
+详细: Unexpected connection error: 
+java.lang.NullPointerException: Cannot invoke "org.postgresql.jre7.sasl.ScramAuthenticator.processServerFirstMessage(int)" because the return value of "org.postgresql.util.internal.Nullness.castNonNull(Object)" is null
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:778)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:161)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:213)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:51)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:225)
+	at org.postgresql.Driver.makeConnection(Driver.java:465)
+	at org.postgresql.Driver.connect(Driver.java:264)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:191)
+	at dbconnect_test.main(dbconnect_test.java:27)
+
